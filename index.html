@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Montplaisir – Torréfaction d'exception</title>
+  <!-- Google Fonts for an elegant and modern pairing -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-dxFHy9+V1VDZnRoaZqbOE3KIrWnPd2o0D+qS8p2xVsIR5PztPmhuVoQmCzuUzhE5aR+KtDE/qGAZOwK3DOUxOQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Load the web component for 3D models -->
+  <!-- The model-viewer script comes from Google's CDN and enables declarative 3D model embedding.
+       We include it here so that our header can render a glTF/GLB file without additional
+       JavaScript frameworks. -->
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container header-container">
+      <a href="#hero" class="logo">Café Montplaisir</a>
+      <nav class="nav">
+        <a href="#drinks">Boissons</a>
+        <a href="#deal">Offre</a>
+        <a href="#about">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn header-cta">Réserver</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <!--
+      The header now features an interactive 3D model.  We use the model‑viewer web
+      component to load a GLB file directly.  The model rotates slowly on its own and
+      visitors can interact with it using the mouse or touch to inspect the details.
+      The title and call‑to‑action overlay the model and invite guests to come sit
+      at Café Montplaisir.  If you wish to replace the model with another GLB, simply
+      update the `src` attribute below.  We currently reference a sample model from
+      GitHub via the rawcdn.githack.com proxy to avoid CORS issues.
+    -->
+    <model-viewer
+      class="header-model"
+      src="https://rawcdn.githack.com/KhronosGroup/glTF-Sample-Models/master/2.0/ToyCar/glTF-Binary/ToyCar.glb"
+      alt="Modèle 3D interactif"
+      auto-rotate
+      camera-controls
+      disable-pan
+      ar
+      loading="eager">
+    </model-viewer>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1 class="hero-title">Venez vous asseoir au Café Montplaisir</h1>
+      <p class="hero-sub">Retrouvez l'artisanat du café et des boissons uniques.</p>
+      <a href="#drinks" class="btn hero-btn">Découvrir nos boissons</a>
+    </div>
+  </section>
+
+  <!-- Featured Drinks -->
+  <section id="drinks" class="featured-drinks">
+    <div class="skew-top"></div>
+    <div class="container drinks-container">
+      <h2 class="section-title">Boissons en vedette</h2>
+      <p class="section-desc">Découvrez nos créations phares, préparées avec passion.</p>
+      <div class="drinks-grid">
+        <div class="drink-card">
+          <img src="images_compressed/espresso.jpg" alt="Espresso" class="drink-img" />
+          <h3>Espresso classique</h3>
+          <p>Un café court et intense aux notes riches et parfumées.</p>
+          <a href="#contact" class="btn card-btn">Commander</a>
+        </div>
+        <div class="drink-card">
+          <img src="images_compressed/iced.jpg" alt="Café glacé" class="drink-img" />
+          <h3>Création glacée</h3>
+          <p>Une boisson rafraîchissante mêlant café et douceur.</p>
+          <a href="#contact" class="btn card-btn">Commander</a>
+        </div>
+        <div class="drink-card">
+          <img src="images_compressed/cappuccino.jpg" alt="Cappuccino" class="drink-img" />
+          <h3>Cappuccino maison</h3>
+          <p>Un mélange onctueux de mousse de lait et d'espresso.</p>
+          <a href="#contact" class="btn card-btn">Commander</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Deal & Newsletter -->
+  <section id="deal" class="deal-section">
+    <div class="skew-top dark"></div>
+    <div class="deal-bg"></div>
+    <div class="container deal-container">
+      <div class="deal-card">
+        <h2>Offre du jour</h2>
+        <p>Profitez d'une viennoiserie fraîche et d'un café pour <strong>5 €</strong>.</p>
+        <img src="images_compressed/croissant.jpg" alt="Croissant et café" class="deal-img" />
+        <a href="#contact" class="btn card-btn">Je réserve</a>
+      </div>
+      <div class="newsletter-card">
+        <h2>Newsletter</h2>
+        <p>Inscrivez‑vous pour recevoir des offres exclusives et nos nouveautés.</p>
+        <form class="newsletter-form" action="#" method="post" onsubmit="return false;">
+          <input type="email" placeholder="Votre e‑mail" required>
+          <button type="submit" class="btn form-btn">S'abonner</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container about-container">
+      <div class="about-text">
+        <h2>À propos</h2>
+        <p>
+          Niché au cœur du quartier, notre café allie convivialité et produits de
+          qualité. Nous sélectionnons les meilleurs grains et créons des recettes
+          originales pour éveiller vos sens. Venez partager un moment chaleureux en
+          dégustant nos boissons et gourmandises maison.
+        </p>
+      </div>
+      <div class="about-img">
+        <img src="images_compressed/hero.jpg" alt="Barista préparant un café" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-container">
+      <div class="contact-info">
+        <h2>Contact</h2>
+        <p><i class="fa-solid fa-location-dot"></i> 12 rue du Bonheur, 69000 Lyon</p>
+        <p><i class="fa-solid fa-phone"></i> <a href="tel:+33412345678">04 12 34 56 78</a></p>
+        <p><i class="fa-solid fa-envelope"></i> <a href="mailto:bonjour@cafemontplaisir.fr">bonjour@cafemontplaisir.fr</a></p>
+      </div>
+      <form class="contact-form" action="#" method="post" onsubmit="return false;">
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" name="nom" required>
+        <label for="email">E‑mail</label>
+        <input type="email" id="email" name="email" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <button type="submit" class="btn form-btn">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Café Montplaisir</h3>
+          <p>Le repaire des passionnés de café.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Nos boissons</h3>
+          <ul>
+            <li><a href="#drinks">Espresso</a></li>
+            <li><a href="#drinks">Cafés glacés</a></li>
+            <li><a href="#drinks">Cappuccinos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Horaires</h3>
+          <ul>
+            <li>Lun–Ven: 8h00–22h00</li>
+            <li>Samedi: 9h00–23h00</li>
+            <li>Dimanche: 9h00–17h00</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-copy">© 2025 Café Montplaisir. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
